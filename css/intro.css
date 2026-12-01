@@ -1,0 +1,300 @@
+/* =========================================================
+   INTRO – vises kun første gang (html.intro-active)
+   Styres af js/intro.js. Alle mål fra intro_1–5 (Figma).
+   ========================================================= */
+
+.intro { display: none; }
+
+html.intro-active { overflow: hidden; }
+html.intro-active .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: block;
+  overflow: hidden;
+  background: #0E0E0D;
+  transition: opacity 700ms ease;
+}
+.intro.is-done { opacity: 0; pointer-events: none; }
+
+/* Hver scene fylder skærmen og fader ind/ud */
+.intro__scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1000ms ease;
+}
+.intro__scene.is-visible { opacity: 1; }
+.intro__outside { transition-duration: 400ms; }
+
+/* "Kameraet": skaleres op mod dørens midte (transform-origin sættes i JS) */
+.intro__camera {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.intro__camera.is-zooming {
+  transition: transform var(--zoom-time, 1600ms) cubic-bezier(0.55, 0, 0.85, 0.35);
+}
+
+/* ---------- Trin 1: udefra ---------- */
+.intro__exterior {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* JS regner med samme beskæring */
+}
+
+/* ---------- Trin 3–5: gangen ----------
+   Gangen er tegnet i en "verden" på 1562 × 1129 designpx.
+   JS skalerer den, så den dækker skærmen (--s). */
+.intro__world {
+  position: absolute;
+  left: calc(50% - 781px);   /* 781, 603 = midten af det udsnit, designet viser */
+  top: calc(50% - 603px);
+  width: 1562px;
+  height: 1129px;
+  transform-origin: 781px 603px;
+  transform: scale(var(--s, 1));
+}
+.intro__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Kig gennem døren: gangen er et overlay, og forsiden ses i døråbningen
+   gennem hele trin 3–5 – let dæmpet og sløret, helt klar når vi går ind */
+.intro__peek {
+  position: absolute;
+  left: 600px;                 /* lidt større end døråbningen (621–935 × 329–968) */
+  top: 310px;
+  width: 355px;
+  height: 680px;
+  -webkit-backdrop-filter: blur(5px) brightness(0.7);
+          backdrop-filter: blur(5px) brightness(0.7);
+  transition: opacity 1400ms ease;
+}
+.intro__shade { opacity: 0.55; transition: opacity 1400ms ease; }
+
+.intro.is-entering .intro__peek,
+.intro.is-entering .intro__shade { opacity: 0; }
+
+/* Fra trin 3: introen er gennemsigtig, så forsiden ses gennem døren.
+   Gangen vises med det samme, og et sort lag fader væk ovenpå,
+   så gang og forside fader ind sammen. */
+html.intro-active .intro.is-open { background: transparent; }
+.intro.is-open .intro__inside { opacity: 1; transition: none; }
+.intro__blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #0E0E0D;
+  pointer-events: none;
+  transition: opacity 1000ms ease;
+}
+.intro.is-open .intro__blackout { opacity: 0; }
+
+/* ---------- Trin 4: club policy (intro_4_v2) ----------
+   Sidder inde i "verdenen", så den skalerer med gangen.
+   Alle mål er designpx fra intro_4_v2 (+25, +112 = verdenens koordinater). */
+.intro-policy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 500ms ease, visibility 0s 500ms;
+}
+.intro-policy.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 500ms ease;
+}
+.intro-policy > * { pointer-events: auto; }
+
+/* Mens policy vises, er forsiden i døren mørkere, så teksten kan læses */
+.intro.is-policy .intro__peek {
+  -webkit-backdrop-filter: blur(6px) brightness(0.3);
+          backdrop-filter: blur(6px) brightness(0.3);
+}
+
+.intro-policy__title {
+  position: absolute;
+  left: 623px;
+  top: 344px;
+  width: 312px;
+  color: var(--lime);
+  font-size: 42px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.intro-policy__list {
+  position: absolute;
+  left: 635px;
+  top: 421px;
+  width: 288px;
+  height: 371px;
+  padding: 11px 8px;
+  border: 2px solid var(--lime);
+  background: rgba(202, 255, 0, 0.1);
+  color: var(--white);
+  font-size: var(--list-size, 10.5px);   /* gøres mindre af js/intro.js, hvis teksten ikke kan være der */
+  line-height: 2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  list-style: none;
+}
+.intro-policy__list li { position: relative; padding-left: 9px; }
+.intro-policy__list li::before { content: "·"; position: absolute; left: 0; }
+
+/* "I have read …" – boksen har det skrå hjørne fra designet */
+.intro-policy__check {
+  position: absolute;
+  left: 634px;
+  top: 801px;
+  width: 162px;
+  height: 41px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 11px;
+  isolation: isolate;
+  color: var(--lime);
+  font-size: 9.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.intro-policy__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.intro-policy__check input {
+  flex: none;
+  width: 17.65px;
+  height: 17px;
+  margin: 0;
+  border: 2px solid var(--lime);
+  border-radius: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.intro-policy__check input:checked {
+  background:
+    linear-gradient(var(--lime), var(--lime)) center / 9px 9px no-repeat;
+}
+.intro-policy__check:hover input,
+.intro-policy__check input:focus-visible { filter: var(--glow); outline: none; }
+
+/* ENTER – lime knap med "dørhåndtag" */
+.intro-policy__enter {
+  position: absolute;
+  left: 816px;
+  top: 801px;
+  width: 108px;
+  height: 41px;
+  isolation: isolate;
+  padding: 0 0 0 13px;
+  border: 0;
+  background: none;
+  color: #070605;
+  font-size: 16px;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 200ms ease, opacity 200ms ease;
+}
+.intro-policy__enter span { position: relative; }
+.intro-policy__enter:hover:not(:disabled),
+.intro-policy__enter:focus-visible { filter: var(--glow); outline: none; }
+.intro-policy__enter:active:not(:disabled) .intro-policy__shape path { fill: var(--white); }
+.intro-policy__enter:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Uden animationer: ingen kamera-kørsel, kun fades */
+@media (prefers-reduced-motion: reduce) {
+  .intro__camera.is-zooming { transition: none; }
+}
+
+/* ---------- Loading før introen ---------- */
+.intro__loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #0E0E0D;
+  color: var(--lime);
+  transition: opacity 500ms ease, visibility 0s 500ms;
+}
+.intro__loader.is-done { opacity: 0; visibility: hidden; }
+
+.intro__loader-symbol {
+  width: 72px;
+  filter: drop-shadow(0 0 12px rgba(202, 255, 0, 0.6));
+  animation: intro-pulse 1.6s ease-in-out infinite;
+}
+@keyframes intro-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.intro__loader-text {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* Prikkerne blinker en efter en, som i scanneren i shoppen */
+.intro__loader-dots span { opacity: 0.15; animation: intro-think 1.2s infinite; }
+.intro__loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+.intro__loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes intro-think {
+  0%, 100% { opacity: 0.15; }
+  30%, 60% { opacity: 1; }
+}
+.intro__loader-bar {
+  width: 160px;
+  height: 2px;
+  background: rgba(202, 255, 0, 0.2);
+}
+.intro__loader-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--lime);
+  transition: width 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__loader-symbol,
+  .intro__loader-dots span { animation: none; opacity: 1; }
+}
+
+/* Startknap – vises, når alt er hentet */
+.intro__start {
+  min-width: 160px;
+  padding: 12px 28px;
+  border: 2px solid var(--lime);
+  color: var(--lime);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: intro-start-in 400ms ease;
+}
+.intro__start:active { color: var(--white); border-color: var(--white); }
+@keyframes intro-start-in { from { opacity: 0; transform: translateY(6px); } }
+.intro__loader.is-ready .intro__loader-text,
+.intro__loader.is-ready .intro__loader-bar { display: none; }

@@ -1,0 +1,572 @@
+/* =========================================================
+   SHOP.CSS – shopsiden (darkshop + lightshop)
+   Bygger videre på system.css og specific.css
+   (header, radio, footer og knap-tilstande kommer derfra).
+   ========================================================= */
+
+/* =================== HERO =================== */
+.shop-hero {
+  position: relative;
+  min-height: 100vh;
+  grid-template-rows: auto 1fr;
+  padding-top: calc(var(--header-h) + 55px);
+  padding-bottom: 45px;
+  border-bottom: 2px solid var(--white);
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.54)),
+    url("../assets/shop/hero-bg.jpg") center / cover no-repeat,
+    #000;
+}
+
+.shop-cats {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  /* titlerne skalerer med skærmbredden – 128px i 1512px-designet */
+  font-size: clamp(40px, 8.4vw, 128px);
+}
+
+.shop-cat-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+.shop-cat-row--merch { align-items: center; }
+
+.shop-cat {
+  display: block;
+  padding: 0 0.3em;
+  border: 2px solid;
+  font-size: 1em;
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.shop-cat--active { background: var(--lime-10); }
+
+.shop-cat__icon { width: auto; }
+.shop-cat-row--merch .shop-cat__icon { height: 1.15em; }
+.shop-cat-row:nth-child(2) .shop-cat__icon { height: 0.29em; margin-bottom: 0.06em; }
+.shop-cat-row:nth-child(3) .shop-cat__icon { height: 0.3em; }
+
+/* "Search for merch" + øjet står ved siden af switchen (kun i hard mode) */
+.shop-area__tools {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+
+.shop-search {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--white);
+  font-size: clamp(22px, 2.4vw, 36px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: filter var(--transition);
+}
+.shop-search__link { color: inherit; transition: filter var(--transition); }
+.shop-search__link:hover,
+.shop-search__link:focus-visible { filter: drop-shadow(0 0 6px var(--lilac)); outline: none; }
+/* Øjet er ikke klikbart */
+.shop-search__icon { pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.shop-search__icon { width: 1.8em; height: auto; }
+
+/* =================== SWITCH: EASY / HARD =================== */
+.shop-area { padding: 30px 0 100px; }
+
+/* DAS Merch-knappen (#shop-area): stop så hero'ens hvide kant (2px) ligger lige under headeren.
+   Kun når switchen findes (computer) – mobil/tablet ruller som før. */
+@media (min-width: 961px) {
+  .shop-area { scroll-margin-top: calc(var(--header-h) + 2px); }
+}
+
+.mode-switch {
+  width: 148px;
+  height: 38px;
+  padding: 3px;
+  border: 2px solid var(--lime);
+  background: var(--lime-10);
+  transition: filter var(--transition);
+}
+.mode-switch:hover,
+.mode-switch:focus-visible { filter: var(--glow); outline: none; }
+
+.mode-switch__knob {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 101px;
+  height: 100%;
+  padding: 0 10px 0 14px;
+  background: var(--lime);
+  color: var(--bg);
+  transition: transform 300ms ease;
+}
+
+.mode-switch__label {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 14px;
+  text-align: left;
+}
+.mode-switch__arrow { width: 22px; height: 14px; transition: transform 300ms ease; }
+
+/* Lightshop: knappen glider til højre, pilen peger tilbage mod "Hard mode" */
+.mode-switch[aria-checked="true"] .mode-switch__knob {
+  transform: translateX(37px);
+  flex-direction: row-reverse;
+  padding: 0 10px 0 12px;
+}
+.mode-switch[aria-checked="true"] .mode-switch__arrow { transform: rotate(180deg); }
+
+/* =================== DARKSHOP =================== */
+/* Alle mål i mørket følger designet (1512 × 2100px) og skalerer med bredden */
+.playground {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1512 / 2100;
+  margin-top: 35px;
+  overflow: hidden;
+  container-type: inline-size;
+  --px: calc(100cqw / 1512);    /* 1 designpixel */
+  touch-action: pan-y;
+}
+
+/* Lyset: mørket har et hul omkring musen */
+.playground__dark {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--bg);
+  pointer-events: none;
+  --x: -9999px;
+  --y: -9999px;
+  --r: 160px;
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 0, transparent 55%, #000 100%);
+          mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 0, transparent 55%, #000 100%);
+}
+
+/* Scanner (mouse_search.svg): 320 × 180 designpx, mindst 200px bred.
+   position: fixed, så den kan stå stille midt på skærmen på mobil.
+   På computer flyttes den til musen med --x/--y (fra js/shop.js). */
+.scanner {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: clamp(200px, 21.2vw, 320px);
+  aspect-ratio: 320 / 180;
+  border: 2px solid var(--lime);
+  border-radius: 1px;
+  box-shadow: 0 0 20px var(--lime);
+  color: var(--lime);
+  pointer-events: none;
+  container-type: inline-size;
+  --u: calc(100cqw / 316);       /* 1 designpixel inde i boksen */
+  transform: translate(var(--x, 0px), var(--y, 0px)) translate(-50%, -50%);
+  visibility: hidden;
+}
+.scanner.is-active { visibility: visible; }
+
+
+.scanner__label {
+  position: absolute;
+  left: calc(5 * var(--u));
+  top: calc(4 * var(--u));
+  font-size: calc(10 * var(--u));
+  line-height: 1.4;
+  white-space: nowrap;
+}
+/* De tre prikker blinker en efter en – "den tænker" */
+.scanner__dots span { animation: scanner-think 1.2s infinite; opacity: 0.15; }
+.scanner__dots span:nth-child(2) { animation-delay: 0.2s; }
+.scanner__dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes scanner-think {
+  0%, 100% { opacity: 0.15; }
+  30%, 60% { opacity: 1; }
+}
+
+.scanner__sonar {
+  position: absolute;
+  left: calc(5 * var(--u));
+  bottom: calc(5 * var(--u));
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  overflow: visible;
+}
+.scanner__grid { stroke: currentColor; stroke-opacity: 0.1; }
+/* Sonaren drejer rundt om cirklens midte */
+.scanner__sweep {
+  transform-box: view-box;
+  transform-origin: 45px 173px;
+  animation: scanner-sweep 2.4s linear infinite;
+}
+@keyframes scanner-sweep {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner__sweep,
+  .scanner__dots span { animation: none; opacity: 1; }
+}
+
+/* Breddegrader i venstre side */
+.latitude {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  z-index: 4;
+  pointer-events: none;
+}
+.latitude li {
+  position: absolute;
+  left: var(--edge);
+  width: 33px;
+  transform: translateY(-100%);
+  border-bottom: 2px solid var(--white);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Skjult merch og rabatkoder */
+.dark-item {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  padding: 0;
+  transition: filter 400ms ease;
+}
+.dark-item img { width: 100%; height: 100%; object-fit: fill; }
+
+/* Når noget er fundet, ligger det over mørket og gløder */
+.dark-item.is-found {
+  z-index: 3;
+  filter: drop-shadow(0 0 calc(var(--px) * 10) var(--lime));
+  cursor: pointer;
+  animation: found 600ms ease;
+}
+.dark-item.is-found:hover,
+.dark-item.is-found:focus-visible {
+  filter: drop-shadow(0 0 calc(var(--px) * 18) var(--lime));
+  outline: none;
+}
+
+@keyframes found {
+  0%   { transform: scale(0.96); filter: drop-shadow(0 0 0 var(--lime)); }
+  60%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.dark-discount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--px) * 12);
+  border: 2px solid var(--lime);
+  border-radius: 1px;
+  background: var(--panel);
+  color: var(--lime);
+  cursor: default;
+}
+.dark-discount.is-found { cursor: default; }
+.dark-discount__value {
+  font-size: calc(var(--px) * 40);
+  font-weight: 200;
+  line-height: 1;
+}
+.dark-discount__text {
+  font-size: calc(var(--px) * 15);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* =================== STATS (begge shops) =================== */
+.darkshop__stats { margin-top: 22px; }
+
+.stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 343px));
+  gap: 8px 20px;
+}
+
+.stat-box {
+  display: grid;
+  grid-template-columns: 159px 1fr;
+  grid-template-rows: auto 1fr;
+  height: 70px;
+  border: 2px solid var(--white);
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--white);
+}
+
+.stat-box__label {
+  grid-area: 1 / 1;
+  padding: 2px 4px 0;
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.stat-box__bar {
+  grid-area: 2 / 1;
+  position: relative;
+  align-self: center;
+  height: 32px;
+  margin: 0 0 0 6px;
+  padding: 2px;
+  border: 2px solid var(--white);
+}
+.stat-box__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--white);
+  transition: width 500ms ease;
+}
+.stat-box__bar-text {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--white);
+  mix-blend-mode: difference;     /* sort på den hvide bar, hvid på den sorte */
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.stat-box__value {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  justify-self: center;
+  font-size: 52px;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.hints {
+  grid-column: 1 / -1;
+  max-width: 463px;
+  padding: 4px 6px 6px;
+  border: 2px solid var(--white);
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 300;
+  line-height: 15px;
+}
+.hints__title {
+  margin-right: 4px;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+.hints b { font-weight: 700; }
+
+/* =================== LIGHTSHOP =================== */
+.lightshop { margin-top: 70px; }
+
+.product-grid {
+  grid-column: 1 / 10;            /* easy mode: kun 9 kolonner – fri af radioen */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.product-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  aspect-ratio: 463 / 476;
+  border: 2px solid var(--lime);
+  background: radial-gradient(ellipse at 50% 40%, #232323 0%, #000 68%);
+  overflow: hidden;
+  container-type: inline-size;
+  --u: calc(100cqw / 459);        /* 1 designpixel inde i kortet */
+  transition: box-shadow var(--transition);
+}
+.product-card:hover,
+.product-card:focus-visible,
+.product-card.is-highlighted { box-shadow: 0 0 16px var(--lime); }
+
+.product-card__image {
+  position: absolute;
+  left: 12%;
+  top: 3%;
+  width: 76%;
+  height: 72%;
+  object-fit: contain;
+}
+
+.product-card__info {
+  position: absolute;
+  left: calc(var(--u) * 6);
+  right: calc(var(--u) * 6);
+  bottom: calc(var(--u) * 6);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--u) * 8);
+}
+
+.product-card__main { position: relative; flex: 0 1 calc(var(--u) * 337); }
+
+.product-card__sold {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--u) * 4);
+  padding: 0 calc(var(--u) * 6);
+  background: var(--white);
+  color: #000;
+  font-size: calc(var(--u) * 40);
+  font-weight: 200;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.product-card__meta {
+  display: flex;
+  height: calc(var(--u) * 60);
+  border: 2px solid var(--white);
+  background: #1E1E1E;
+  color: var(--white);
+}
+
+.product-card__name {
+  flex: 0 0 calc(var(--u) * 128);
+  padding: calc(var(--u) * 2) calc(var(--u) * 5);
+  overflow: hidden;
+  border-right: 2px solid var(--white);
+  font-size: calc(var(--u) * 15);
+  font-weight: 300;
+  line-height: 1.15;
+}
+
+.product-card__colors {
+  flex: 0 0 calc(var(--u) * 14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--u) * 2) calc(var(--u) * 2);
+  border-right: 2px solid var(--white);
+}
+.product-card__colors span {
+  display: block;
+  height: calc(var(--u) * 11);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.product-card__price {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 calc(var(--u) * 8);
+  white-space: nowrap;
+}
+.product-card__now {
+  font-size: calc(var(--u) * 38);
+  font-weight: 200;
+  line-height: 1;
+}
+.product-card__old {
+  font-size: calc(var(--u) * 10);
+  font-weight: 300;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.stats--light { margin-top: 125px; }
+
+/* =================== RESPONSIVT =================== */
+@media (max-width: 960px) {
+  /* plads til radioen under kategorierne */
+  .shop-hero { padding-bottom: 200px; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-cat-row { gap: 10px; }
+  .latitude li { width: 26px; font-size: 10px; }
+}
+
+@media (max-width: 600px) {
+  .shop-hero { padding-bottom: 120px; }   /* radioen er mindre på mobil */
+  .product-grid { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .shop-search__icon { width: 1.5em; }
+}
+
+/* =========================================================
+   Mobil og tablet: én ting ad gangen
+   Merch og rabatkoder stables i én kolonne midt på skærmen.
+   Scanneren står fast i midten, og lyset er et vandret bælte
+   i dens højde – man scroller tingene ind én efter én.
+   ========================================================= */
+@media (max-width: 960px) {
+  .darkshop {
+    --item-w: min(62vw, 400px);                         /* bredde på hver ting */
+    --scan-w: calc(var(--item-w) + 48px);
+    --scan-h: calc(var(--item-w) * 1.4 + 70px);         /* højere scanner */
+  }
+
+  .playground { aspect-ratio: auto; }
+  .playground__items {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50vh;                       /* kun én ting i midten ad gangen */
+    padding: 50vh 0;
+  }
+  .dark-item {
+    position: relative;
+    left: auto !important;           /* !important: placeringen fra JS gælder kun computer */
+    top: auto !important;
+    width: var(--item-w) !important;
+    height: auto !important;
+  }
+  .dark-item img { height: auto; max-height: calc(var(--item-w) * 1.4); object-fit: contain; }
+  .dark-item.is-found { filter: drop-shadow(0 0 10px var(--lime)); }
+  .dark-discount {
+    gap: 12px;
+    padding: 18px 12px;
+  }
+  .dark-discount__value { font-size: calc(var(--item-w) * 0.16); }
+  .dark-discount__text { font-size: calc(var(--item-w) * 0.06); }
+
+  .scanner {
+    left: 50%;
+    top: 50%;
+    width: var(--scan-w);
+    height: var(--scan-h);
+    aspect-ratio: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  .playground__dark {
+    --band: calc(var(--scan-h) / 2);   /* halv højde af bæltet = scannerens */
+    -webkit-mask-image: linear-gradient(to bottom,
+      #000 calc(var(--y) - var(--band)), transparent calc(var(--y) - var(--band) * 0.7),
+      transparent calc(var(--y) + var(--band) * 0.7), #000 calc(var(--y) + var(--band)));
+            mask-image: linear-gradient(to bottom,
+      #000 calc(var(--y) - var(--band)), transparent calc(var(--y) - var(--band) * 0.7),
+      transparent calc(var(--y) + var(--band) * 0.7), #000 calc(var(--y) + var(--band)));
+  }
+}
+
+/* Mobil og tablet: kun darkshop – ingen easy mode-knap og ingen rabatter at finde */
+@media (max-width: 960px) {
+  .mode-switch,
+  .dark-discount,
+  .stat-box--discount { display: none; }
+}

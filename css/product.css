@@ -1,0 +1,414 @@
+/* =========================================================
+   SINGLEVIEW – event, merch, gavekort og Clubbemarked
+   Kortet bruger designets mål (1069 × 755 px i Figma).
+   --u = 1 designpixel inde i kortet, så alt skalerer med bredden.
+   ========================================================= */
+
+.sv-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.54)),
+    url("../assets/shop/hero-bg.jpg") center top / cover no-repeat,
+    var(--bg);
+}
+
+.sv {
+  padding-top: calc(var(--header-h) + 58px);
+  padding-bottom: 60px;
+}
+
+/* ---------- Kortet ---------- */
+.sv-card {
+  grid-column: 1 / 10;
+  position: relative;
+  aspect-ratio: 1069 / 755;
+  border: 2px solid var(--white);
+  container-type: inline-size;
+  --u: calc(100cqw / 1065);          /* indersiden af kortet = 1065 designpx */
+  --pipe: #A790FF;
+}
+.sv-card[aria-busy="true"] .sv-card__lower { visibility: hidden; }
+
+/* Rørene fra designet – ét SVG oven på hele kortet */
+.sv-card__pipes {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  max-width: none;
+  pointer-events: none;
+}
+
+/* De forlængede streger starter, når de nederste streger når frem til dem */
+[data-sv-join] { color: var(--pipe); --pipes-delay: 260ms; }
+
+/* ---------- Billede / plakat ---------- */
+.sv-card__media {
+  position: absolute;
+  left: calc(45 * var(--u));
+  top: calc(75 * var(--u));
+  width: calc(459 * var(--u));
+  height: calc(630 * var(--u));
+}
+.sv-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Event og marked: plakaten fylder venstre side */
+.sv-card[data-kind="event"] .sv-card__media,
+.sv-card[data-kind="market"] .sv-card__media {
+  left: 0;
+  top: 0;
+  width: calc(536 * var(--u));
+  height: 100%;
+}
+.sv-card[data-kind="event"] .sv-card__image,
+.sv-card[data-kind="market"] .sv-card__image { object-fit: cover; }
+
+/* Clubbemarked uden billede: en plakat lavet i CSS */
+.sv-poster {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(36 * var(--u));
+  background:
+    radial-gradient(circle at 70% 30%, rgba(139, 101, 255, 0.55), transparent 60%),
+    radial-gradient(circle at 20% 85%, rgba(202, 255, 0, 0.35), transparent 55%),
+    #0b0b0b;
+  color: var(--lime);
+  text-transform: uppercase;
+}
+.sv-poster__title {
+  font-size: calc(78 * var(--u));
+  font-weight: 200;
+  line-height: 0.95;
+  word-break: break-word;
+}
+.sv-poster__date { font-size: calc(22 * var(--u)); color: var(--white); }
+
+/* Gavekort: et kort lavet i CSS */
+.sv-giftcard {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  transform: translateY(-50%) rotate(-6deg);
+  aspect-ratio: 85.6 / 54;              /* kreditkort-format */
+  display: grid;
+  grid-template: "symbol label" 1fr "symbol amount" auto / auto 1fr;
+  gap: 0 calc(24 * var(--u));
+  padding: calc(28 * var(--u));
+  border: 2px solid var(--lime);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(139, 101, 255, 0.6), transparent 55%),
+    #0b0b0b;
+  box-shadow: 0 0 calc(24 * var(--u)) rgba(202, 255, 0, 0.35);
+}
+.sv-giftcard__symbol { grid-area: symbol; width: calc(120 * var(--u)); align-self: center; }
+.sv-giftcard__label {
+  grid-area: label;
+  justify-self: end;
+  color: var(--lime);
+  font-size: calc(26 * var(--u));
+  text-transform: uppercase;
+}
+.sv-giftcard__amount {
+  grid-area: amount;
+  justify-self: end;
+  color: var(--white);
+  font-size: calc(52 * var(--u));
+  font-weight: 200;
+}
+
+/* ---------- Højre kolonne ---------- */
+.sv-card__content {
+  position: absolute;
+  left: calc(604 * var(--u));
+  top: 0;
+  width: calc(344 * var(--u));
+  height: 100%;
+}
+
+.sv-card__head {
+  position: absolute;
+  top: calc(47 * var(--u));
+  left: 0;
+  width: calc(400 * var(--u));
+}
+.sv-card__title {
+  color: var(--lilac);
+  /* --fit gøres mindre af js/product.js, hvis en lang titel ellers
+     ville løbe ned i Amount-boksen */
+  font-size: calc(48 * var(--u) * var(--fit, 1));
+  font-weight: 300;
+  line-height: calc(63 * var(--u) * var(--fit, 1));
+  text-transform: none;
+  overflow-wrap: break-word;
+}
+.sv-card__meta {
+  margin-top: calc(10 * var(--u));
+  color: #A49386;
+  font-size: calc(28 * var(--u));
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.2;
+}
+/* Event/marked: undertitlen står som i designet under tre linjers titel –
+   er titlen længere, skubbes undertitlen ned i stedet for at ligge ovenpå */
+.sv-card[data-kind="event"] .sv-card__title,
+.sv-card[data-kind="market"] .sv-card__title {
+  min-height: calc(189 * var(--u) * var(--fit, 1));
+}
+.sv-card[data-kind="event"] .sv-card__meta,
+.sv-card[data-kind="market"] .sv-card__meta {
+  margin-top: calc(9 * var(--u));
+}
+
+.sv-card__lower,
+.sv-buy {
+  position: absolute;
+  inset: 0;
+}
+
+/* Fælles boks-stil */
+.sv-amount,
+.sv-price,
+.sv-desc {
+  position: absolute;
+  left: 0;
+  border: 2px solid var(--white);
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--white);
+}
+
+/* Antal: Amount | + | 2 | − */
+.sv-amount {
+  top: calc(360 * var(--u));
+  width: calc(234 * var(--u));
+  height: calc(57 * var(--u));
+  display: grid;
+  grid-template-columns: 1fr calc(30 * var(--u)) calc(60 * var(--u)) calc(30 * var(--u));
+}
+.sv-amount__label {
+  padding: calc(4 * var(--u)) calc(6 * var(--u));
+  font-size: calc(15 * var(--u));
+}
+.sv-amount__btn,
+.sv-amount__value {
+  display: grid;
+  place-items: center;
+  border-left: 2px solid var(--white);
+}
+.sv-amount__btn {
+  color: var(--lime);
+  font-size: calc(26 * var(--u));
+  font-weight: 200;
+}
+.sv-amount__value {
+  font-size: calc(34 * var(--u));
+  font-weight: 200;
+}
+
+/* Put In Cart */
+.sv-cart {
+  position: absolute;
+  top: calc(360 * var(--u));
+  left: calc(256 * var(--u));
+  width: calc(87 * var(--u));
+  height: calc(57 * var(--u));
+  padding: calc(4 * var(--u));
+  border: 2px solid var(--lime);
+}
+.sv-cart__inner {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--lime);
+  color: var(--bg);
+  font-size: calc(14 * var(--u));
+  line-height: 1.1;
+  text-align: center;
+}
+.sv-cart:active { border-color: var(--white); }
+.sv-cart:active .sv-cart__inner { background: var(--white); }
+.sv-cart:disabled { opacity: 0.4; filter: none; cursor: not-allowed; }
+
+/* Pris */
+.sv-price {
+  top: calc(427 * var(--u));
+  width: calc(342 * var(--u));
+  height: calc(57 * var(--u));
+  display: grid;
+  grid-template-columns: calc(118 * var(--u)) 1fr;
+}
+.sv-price__label {
+  padding: calc(4 * var(--u)) calc(6 * var(--u));
+  border-right: 2px solid var(--white);
+  font-size: calc(15 * var(--u));
+}
+.sv-price__value {
+  position: relative;
+  padding-left: calc(6 * var(--u));
+  line-height: 1;
+}
+.sv-price__now {
+  display: block;
+  margin-top: calc(6 * var(--u));
+  font-size: calc(40 * var(--u));
+  font-weight: 200;
+}
+.sv-price__old {
+  position: absolute;
+  left: calc(6 * var(--u));
+  bottom: calc(3 * var(--u));
+  font-size: calc(9 * var(--u));
+  text-decoration: line-through;
+}
+
+/* Beskrivelse */
+.sv-desc {
+  top: calc(495 * var(--u));
+  width: calc(342 * var(--u));
+  height: calc(121 * var(--u));
+  padding: calc(6 * var(--u)) calc(6 * var(--u));
+  overflow: auto;
+  font-size: calc(15 * var(--u));
+  line-height: 1.25;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Choose Color / Choose Size / Choose Amount */
+.sv-options {
+  position: absolute;
+  top: calc(638 * var(--u));
+  right: calc(2 * var(--u));
+  display: flex;
+}
+.sv-select {
+  position: relative;
+  display: block;
+  width: calc(125 * var(--u));
+  height: calc(30 * var(--u));
+}
+.sv-select + .sv-select { margin-left: -2px; }
+.sv-select select {
+  width: 100%;
+  height: 100%;
+  padding: 0 calc(28 * var(--u)) 0 calc(6 * var(--u));
+  border: 2px solid var(--lime);        /* klikbar = grøn */
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.6) linear-gradient(var(--lime-10), var(--lime-10));
+  color: var(--lime);
+  font: inherit;
+  font-size: calc(11 * var(--u));
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.sv-select select option { background: var(--bg); color: var(--white); }
+.sv-select__icon {
+  position: absolute;
+  right: calc(8 * var(--u));
+  top: 50%;
+  width: calc(14 * var(--u));
+  transform: translateY(-50%);
+  color: var(--lime);
+  pointer-events: none;
+}
+.sv-select select:hover,
+.sv-select select:focus-visible { outline: none; filter: var(--glow-sm); }
+
+/* Valgt: lime fyld som i designet */
+.sv-select.is-chosen select { background: var(--lime); border-color: var(--lime); color: var(--bg); }
+.sv-select.is-chosen .sv-select__icon { color: var(--bg); }
+
+/* Besked (fx "Added 2 to cart") */
+.sv-msg {
+  position: absolute;
+  top: calc(676 * var(--u));
+  right: 0;
+  color: var(--lime);
+  font-size: calc(13 * var(--u));
+}
+
+/* Ikke fundet */
+.sv-card[data-kind="empty"] { aspect-ratio: auto; min-height: 50vh; }
+.sv-card[data-kind="empty"] .sv-card__content { position: static; width: auto; padding: 40px; }
+.sv-card[data-kind="empty"] .sv-card__head { position: static; }
+
+/* =========================================================
+   Mobil: kortet stables – billede øverst, tekst nedenunder
+   ========================================================= */
+@media (max-width: 960px) {
+  .sv { padding-bottom: 140px; }       /* plads til radioen nederst */
+
+  .sv-card {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    container-type: normal;
+    --u: 1px;
+  }
+  .sv-card__pipes { display: none; }
+
+  .sv-card__media,
+  .sv-card[data-kind="event"] .sv-card__media,
+  .sv-card[data-kind="market"] .sv-card__media {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 459 / 560;
+    border-bottom: 2px solid var(--white);
+  }
+  .sv-card[data-kind="event"] .sv-card__media,
+  .sv-card[data-kind="market"] .sv-card__media { aspect-ratio: 536 / 751; }
+  .sv-card[data-kind="giftcard"] .sv-card__media { aspect-ratio: 4 / 3; padding: 0 12%; }
+  .sv-giftcard { inset: 50% 12% auto 12%; }
+
+  .sv-card__content,
+  .sv-card__head,
+  .sv-card__lower,
+  .sv-buy,
+  .sv-card[data-kind] .sv-card__meta {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .sv-card__content { padding: 16px; }
+  .sv-card__title,
+  .sv-card[data-kind] .sv-card__title { font-size: 32px; line-height: 1.25; min-height: 0; }
+  .sv-card__meta,
+  .sv-card[data-kind] .sv-card__meta { margin-top: 8px; font-size: 20px; }
+
+  .sv-buy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .sv-amount,
+  .sv-cart,
+  .sv-price,
+  .sv-desc,
+  .sv-options,
+  .sv-msg {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+  }
+  .sv-amount { grid-column: 1; }
+  .sv-cart { grid-column: 2; width: 87px; }
+  .sv-price,
+  .sv-desc,
+  .sv-options,
+  .sv-msg { grid-column: 1 / -1; }
+  .sv-desc { height: auto; overflow: visible; }
+  .sv-options { justify-content: flex-end; }
+  .sv-select { width: 50%; max-width: 160px; height: 40px; }
+  .sv-select select { font-size: 13px; }
+}

@@ -1,0 +1,150 @@
+/* =========================================================
+   SYSTEM.CSS – globale variabler, reset, utilities og
+   knap-tilstande fra btn_design_system_v.1
+   ========================================================= */
+
+:root {
+  /* Farver */
+  --lime: #CAFF00;
+  --lime-10: rgba(202, 255, 0, 0.1);
+  --purple: #6B35FF;
+  --lilac: #8B65FF;
+  --white: #FFFFFF;
+  --text: #ECECEC;
+  --bg: #0E0E0D;
+  --bg-hero: #000000;
+  --header-bg: rgba(23, 23, 23, 0.5);
+
+  /* Typografi */
+  --font-main: "Neue Machina", "Lexend", system-ui, sans-serif;
+
+  /* Glow (hover-tilstand i designsystemet) */
+  --glow-sm: drop-shadow(0 0 4px var(--lime));
+  --glow: drop-shadow(0 0 8px var(--lime));
+  --glow-big: drop-shadow(0 4px 12px var(--lime));
+
+  /* Layout */
+  --header-h: 88px;
+  --edge: 40px;           /* margin i siderne */
+  --gap: 20px;            /* gap i 12-kolonne-grid */
+  --transition: 150ms ease;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --header-h: 68px;
+    --edge: 16px;
+    --gap: 16px;
+  }
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+
+ul { list-style: none; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+address { font-style: normal; }
+
+/* hidden skal altid skjule – også elementer med display fra en klasse */
+[hidden] { display: none !important; }
+
+/* Mens js/router.js henter en ny side */
+html.is-loading { cursor: progress; }
+
+/* ---------- Utilities ---------- */
+.flex { display: flex; }
+.grid { display: grid; }
+
+/* 12-kolonne-grid – siden er bygget på 12 kolonner med 20px gap og 40px margin */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding-left: var(--edge);
+  padding-right: var(--edge);
+}
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-8 { gap: 8px; }
+.gap-20 { gap: 20px; }
+.uppercase { text-transform: uppercase; }
+.text-lime { color: var(--lime); }
+.text-justify { text-align: justify; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Knap-tilstande (btn_design_system_v.1) ----------
+   default: lime
+   hover:   lime + glow
+   click:   hvid, ingen glow
+   Brug .btn-state på alt klikbart; .btn-state--big til FRIDAY/SATURDAY */
+.btn-state {
+  color: var(--lime);
+  border-color: var(--lime);
+  transition: filter var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn-state:hover,
+.btn-state:focus-visible {
+  filter: var(--glow);
+  outline: none;
+}
+
+.btn-state--big:hover,
+.btn-state--big:focus-visible {
+  filter: var(--glow-big);
+}
+
+.btn-state:active {
+  color: var(--white);
+  border-color: var(--white);
+  filter: none;
+}
+
+/* Ikoner arver farven fra knappen */
+.icon { fill: currentColor; flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

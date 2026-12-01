@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="395 1539 105 86" width="105" height="86" fill="none" color="#8B65FF" data-pipes-anim="">
+  <style>.pipe{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:butt}</style>
+  <path class="pipe" d="M406 1577A45 45 0 0 0 451 1622L498 1622" pathLength="1" style="--len:118;--i:0"/>
+  <path class="pipe" d="M415 1577A36 36 0 0 0 451 1613L498 1613" pathLength="1" style="--len:104;--i:1"/>
+  <path class="pipe" d="M424 1577A27 27 0 0 0 451 1604L498 1604" pathLength="1" style="--len:89;--i:2"/>
+  <path d="M397.5 1541.5V1576.5H432.5V1541.5H397.5Z" fill="black" fill-opacity="0.5" stroke="#ECECEC"/>
+</svg>

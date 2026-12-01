@@ -1,0 +1,350 @@
+/* =========================================================
+   CHECKOUT + TAK FOR DIT KØB (checkout.html, order.html)
+   Samme sprog som policy-siden: hvide rammer på mørk bund,
+   overskrifter lilla, kun klikbare ting grønne.
+   ========================================================= */
+
+.co-page {
+  --co-grey: #A49386;
+  --co-lilac: #A790FF;          /* pris-mærkerne fra kurven */
+  min-height: 100vh;
+  padding-bottom: 80px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.54)),
+    url("../assets/shop/hero-bg.jpg") center top / cover no-repeat,
+    var(--bg);
+}
+
+.co { padding-top: calc(var(--header-h) + 58px); }
+
+/* Holder sig fri af radioen (kolonne 10–12) */
+.co__content {
+  grid-column: 1 / 10;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.co__title {
+  color: var(--lilac);
+  font-size: clamp(48px, 7vw, 110px);
+  font-weight: 200;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- Trin ---------- */
+.co-steps {
+  gap: 14px;
+  margin-top: 22px;
+  color: var(--co-grey);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  list-style: none;
+}
+.co-steps__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  transition: filter var(--transition), color var(--transition);
+}
+/* Et trin man kan gå til er klikbart = grønt */
+.co-steps__item:not(.is-active) { color: var(--lime); }
+.co-steps__item:not(.is-active):hover,
+.co-steps__item:focus-visible { filter: var(--glow); outline: none; }
+.co-steps__item.is-active { cursor: default; }
+.co-steps__item span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid currentColor;
+}
+.co-steps__item.is-active { color: var(--white); }
+.co-steps__line { width: 48px; height: 2px; background: currentColor; }
+
+/* ---------- Layout: formular + kurv ---------- */
+.co__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "form summary";
+  gap: 20px;
+  align-items: start;
+}
+.co-form { grid-area: form; }
+.co-summary { grid-area: summary; position: sticky; top: calc(var(--header-h) + 20px); }
+.co-empty { grid-area: form; }
+
+/* ---------- Bokse ---------- */
+.co-box {
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 34px);
+  border: 2px solid var(--white);
+  background: rgba(14, 14, 13, 0.88);
+  color: var(--white);
+}
+.co-box__title {
+  float: left;                    /* legend: så den ligger inde i rammen */
+  width: 100%;
+  margin-bottom: 22px;
+  color: var(--lilac);
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 200;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.co-box__title + * { clear: both; }
+
+.co-note {
+  color: var(--co-grey);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ---------- Felter ---------- */
+.co-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+.co-field { display: flex; flex-direction: column; gap: 6px; }
+.co-field--wide { grid-column: 1 / -1; }
+.co-field__label {
+  color: var(--co-grey);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.co-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--lime);       /* felter man skal udfylde er klikbare = grønne */
+  border-radius: 0;
+  background: var(--lime-10);
+  color: var(--white);
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  transition: filter var(--transition), border-color var(--transition);
+}
+.co-input::placeholder { color: rgba(202, 255, 0, 0.35); }
+.co-input:hover,
+.co-input:focus { outline: none; filter: var(--glow); }
+.co-field.is-invalid .co-input { border-color: var(--co-lilac); }
+.co-field__error { min-height: 1em; color: var(--co-lilac); font-size: 12px; }
+
+/* ---------- Nyhedsbrev ---------- */
+.co-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.co-check input { position: absolute; opacity: 0; pointer-events: none; }
+.co-check__box {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--lime);
+  background: var(--lime-10);
+}
+.co-check input:checked + .co-check__box::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: var(--lime);
+}
+.co-check input:focus-visible + .co-check__box { filter: var(--glow); }
+
+/* ---------- Knapper ---------- */
+.co-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  text-align: center;
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 2px solid var(--lime);
+  background: var(--lime-10);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Den store handling = fyldt lime, som Checkout i kurven */
+.co-btn--big {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 26px;
+  background: var(--lime);
+  color: var(--bg);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 200;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.co-btn--big:active { color: var(--bg); background: var(--white); }
+.co-btn:disabled { opacity: 0.4; cursor: default; filter: none; }
+
+.co-back {
+  padding: 8px 0;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.co-actions { gap: 20px; margin-top: 26px; }
+.co-actions .co-btn--big { width: auto; flex: 1; max-width: 360px; margin-top: 0; }
+
+/* ---------- Betalingsmetode ---------- */
+.co-methods { margin-bottom: 24px; }
+.co-method { flex: 1; cursor: pointer; }
+.co-method input { position: absolute; opacity: 0; pointer-events: none; }
+.co-method__label {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 2px solid var(--lime);
+  color: var(--lime);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: filter var(--transition), background var(--transition), color var(--transition);
+}
+.co-method:hover .co-method__label,
+.co-method input:focus-visible + .co-method__label { filter: var(--glow); }
+.co-method input:checked + .co-method__label { background: var(--lime); color: var(--bg); }
+
+/* MobilePay – kun et eksempel */
+.co-mobilepay { display: flex; flex-direction: column; gap: 16px; }
+.co-mobilepay__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 56px;
+  border-radius: 10px;
+  background: #5A78FF;            /* MobilePay-blå */
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  transition: filter var(--transition);
+}
+.co-mobilepay__btn:hover,
+.co-mobilepay__btn:focus-visible { filter: brightness(1.1); outline: none; }
+.co-mobilepay__logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #fff;
+  color: #5A78FF;
+  font-size: 13px;
+  font-weight: 700;
+}
+/* Med MobilePay valgt er den blå knap selve betalingen */
+.co-step[data-method="mobilepay"] [data-co-pay] { visibility: hidden; }
+
+.co-note--demo { margin-top: 18px; }
+
+/* ---------- Kurven ---------- */
+.co-summary__list { display: flex; flex-direction: column; gap: 14px; }
+.co-line {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+.co-line__image {
+  height: 84px;
+  border: 2px solid var(--white);
+  background: #000;
+  overflow: hidden;
+}
+.co-line__image img { width: 100%; height: 100%; object-fit: cover; }
+.co-line__image .co-line__symbol { object-fit: contain; padding: 18%; }
+.co-line__name { font-size: 15px; font-weight: 300; line-height: 1.3; }
+.co-line__meta { margin-top: 4px; color: var(--co-grey); font-size: 12px; line-height: 1.4; }
+.co-line__price {
+  padding: 2px 8px;
+  background: var(--co-lilac);
+  color: var(--bg);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.co-summary__total {
+  margin: 22px 0 12px;
+  padding-top: 16px;
+  border-top: 2px solid var(--white);
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.co-summary__price { color: var(--white); }
+
+/* Subtotal + rabat fra darkshoppen */
+.co-summary__sums {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px solid var(--white);
+  font-size: 15px;
+}
+.co-summary__sums + .co-summary__total { margin-top: 14px; }
+.co-summary__discount { color: var(--co-lilac); }
+
+/* ---------- Tak for dit køb ---------- */
+.co-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.co-thanks__logo { width: clamp(90px, 10vw, 140px); height: auto; margin-bottom: 26px; }
+.co-thanks__title { font-size: clamp(36px, 5vw, 72px); }
+.co-thanks__title span { display: block; color: var(--white); font-size: 0.5em; margin-top: 10px; }
+.co-thanks__lead {
+  max-width: 560px;
+  margin-top: 16px;
+  color: var(--co-grey);
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-style: italic;
+}
+.co-thanks__order { width: 100%; max-width: 620px; margin-top: 36px; text-align: left; }
+.co-thanks__meta {
+  margin-bottom: 26px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--white);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.co-thanks__meta strong { color: var(--lilac); font-weight: 400; }
+.co-thanks__subtitle { font-size: clamp(22px, 2vw, 28px); }
+.co-thanks__info { display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; }
+.co-thanks .co-btn--big { max-width: 620px; }
+
+/* ---------- Mellemstørrelse og mobil ---------- */
+@media (max-width: 1200px) {
+  .co__layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "summary" "form"; }
+  .co-summary { position: static; }
+}
+@media (max-width: 960px) {
+  .co-page { padding-bottom: 160px; }   /* plads til radioen nederst */
+  .co__content { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .co-fields { grid-template-columns: minmax(0, 1fr); }
+  .co-actions { flex-direction: column-reverse; align-items: stretch; }
+  .co-actions .co-btn--big { max-width: none; }
+}

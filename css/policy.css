@@ -1,0 +1,212 @@
+/* =========================================================
+   CLUB POLICY
+   Overskrifter er lilla, kun klikbare ting er grønne,
+   rammer og brødtekst er hvide.
+   ========================================================= */
+
+.policy-page {
+  min-height: 100vh;
+  padding-bottom: 80px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.54)),
+    url("../assets/shop/hero-bg.jpg") center top / cover no-repeat,
+    var(--bg);
+  --policy-grey: #A49386;
+}
+
+.policy { padding-top: calc(var(--header-h) + 58px); }
+
+/* Indholdet holder sig fri af radioen (kolonne 10–12) */
+.policy__content {
+  grid-column: 1 / 10;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Top ---------- */
+.policy__title {
+  color: var(--lilac);
+  font-size: clamp(48px, 7vw, 110px);
+  font-weight: 200;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.policy__lead {
+  max-width: 640px;
+  margin-top: 16px;
+  color: var(--policy-grey);
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+}
+.policy__toc {
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.policy__chip {
+  padding: 8px 14px;
+  border: 2px solid var(--lime);
+  font-size: 14px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Valgt knap = fyldt grøn */
+.policy__chip[aria-selected="true"] {
+  background: var(--lime);
+  color: var(--bg);
+  cursor: default;
+}
+
+/* ---------- Kortet (js/policy.js) ----------
+   Med JS: ét kort med en "sti" øverst; sektionerne er kortets indhold. */
+.policy-card.is-tabs {
+  border: 2px solid var(--white);
+  background: rgba(14, 14, 13, 0.85);
+}
+.policy-card.is-tabs .policy-box {
+  border: 0;
+  background: none;
+  padding-top: 8px;
+}
+.policy-card__path { display: none; }
+.policy-card.is-tabs .policy-card__path {
+  display: block;
+  min-height: 1.5em;
+  padding: 14px clamp(20px, 3vw, 40px) 12px;
+  border-bottom: 2px solid var(--white);
+  color: var(--policy-grey);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+/* Blinkende markør, mens teksten tastes ind */
+.policy-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--lime);
+  animation: policy-blink 0.7s steps(1) infinite;
+}
+@keyframes policy-blink { 50% { opacity: 0; } }
+
+/* Spring til sektion – plads til den faste header */
+.policy-box { scroll-margin-top: calc(var(--header-h) + 20px); }
+
+/* ---------- Bokse ---------- */
+.policy-box {
+  padding: clamp(20px, 3vw, 40px);
+  border: 2px solid var(--white);
+  background: rgba(14, 14, 13, 0.85);
+  color: var(--white);
+}
+.policy-box__title {
+  color: var(--lilac);
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 200;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.policy-box__text {
+  max-width: 720px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Code of conduct – som i introen */
+.policy-rules {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 2px solid var(--white);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.02em;
+  list-style: none;
+  columns: 2 320px;
+  column-gap: 40px;
+}
+.policy-rules li {
+  position: relative;
+  padding-left: 14px;
+  break-inside: avoid;
+}
+.policy-rules li::before { content: "·"; position: absolute; left: 0; }
+
+/* Punkter i to-tre kolonner */
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px 40px;
+  margin-top: 24px;
+}
+.policy-item p,
+.policy-level p,
+.policy-list li {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.policy-item__title,
+.policy-level__name {
+  margin-bottom: 8px;
+  color: var(--policy-grey);          /* grå og kursiv som undertitlen på de store cards (singleview) */
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+/* Door policy: tre niveauer */
+.policy-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+.policy-level {
+  padding: 18px;
+  border: 2px solid var(--white);
+  background: rgba(255, 255, 255, 0.06);
+}
+.policy-level__name { font-size: 28px; }
+
+/* Violations */
+.policy-list {
+  margin-top: 20px;
+  list-style: none;
+}
+.policy-list li {
+  position: relative;
+  max-width: 760px;
+  padding-left: 16px;
+}
+.policy-list li + li { margin-top: 8px; }
+.policy-list li::before { content: "·"; position: absolute; left: 0; }
+
+.policy-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 2px solid var(--white);
+  font-size: 15px;
+  line-height: 1.5;
+}
+/* Kun det klikbare er grønt */
+.policy__content a:not(.policy__chip) { color: var(--lime); }
+.policy__content a:not(.policy__chip):hover { filter: var(--glow); }
+.policy-contact__label { color: var(--policy-grey); }
+
+/* ---------- Mellemstørrelse og mobil ---------- */
+@media (max-width: 960px) {
+  .policy-page { padding-bottom: 160px; }   /* plads til radioen nederst */
+  .policy__content { grid-column: 1 / -1; }
+  .policy-rules { font-size: 13px; }
+}

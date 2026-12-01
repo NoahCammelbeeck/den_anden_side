@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 183 1069 755" fill="none" color="#A790FF" data-pipes-anim="">
+  <style>.pipe{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:butt}</style>
+  <path class="pipe" d="M42 451L574 451A45 45 0 0 1 619 496L619 535A27 27 0 0 0 646 561" pathLength="1" style="--len:684;--i:0"/>
+  <path class="pipe" d="M42 460L574 460A36 36 0 0 1 610 496L610 535A36 36 0 0 0 646 570" pathLength="1" style="--len:684;--i:1"/>
+  <path class="pipe" d="M42 469L574 469A27 27 0 0 1 601 496L601 535A45 45 0 0 0 646 579" pathLength="1" style="--len:684;--i:2"/>
+  <path class="pipe" d="M653 603L653 611" pathLength="1" style="--len:8;--i:0"/>
+  <path class="pipe" d="M662 603L662 611" pathLength="1" style="--len:8;--i:1"/>
+  <path class="pipe" d="M671 603L671 611" pathLength="1" style="--len:8;--i:2"/>
+  <path class="pipe" d="M653 670L653 679" pathLength="1" style="--len:9;--i:0"/>
+  <path class="pipe" d="M662 670L662 679" pathLength="1" style="--len:9;--i:1"/>
+  <path class="pipe" d="M671 670L671 679" pathLength="1" style="--len:9;--i:2"/>
+  <path class="pipe" d="M880 562L900 562" pathLength="1" style="--len:20;--i:0"/>
+  <path class="pipe" d="M880 571L900 571" pathLength="1" style="--len:20;--i:1"/>
+  <path class="pipe" d="M652 802A45 45 0 0 0 697 847L736 847" pathLength="1" style="--len:110;--i:2"/>
+  <path class="pipe" d="M880 580L900 580" pathLength="1" style="--len:20;--i:0"/>
+  <path class="pipe" d="M661 802A36 36 0 0 0 697 838L736 838" pathLength="1" style="--len:96;--i:1"/>
+  <path class="pipe" d="M670 802A27 27 0 0 0 697 829L736 829" pathLength="1" style="--len:81;--i:2"/>
+  <path class="pipe" d="M988 562A45 45 0 0 1 1033 607L1033 936" pathLength="1" style="--len:400;--i:0"/>
+  <path class="pipe" d="M988 571A36 36 0 0 1 1024 607L1024 936" pathLength="1" style="--len:386;--i:1"/>
+  <path class="pipe" d="M988 580A27 27 0 0 1 1015 607L1015 936" pathLength="1" style="--len:371;--i:2"/>
+  <path class="pipe" d="M988 831A45 45 0 0 1 1033 876" pathLength="1" style="--len:71;--i:0"/>
+  <path class="pipe" d="M988 840A36 36 0 0 1 1024 876" pathLength="1" style="--len:57;--i:1"/>
+  <path class="pipe" d="M988 849A27 27 0 0 1 1015 876" pathLength="1" style="--len:42;--i:2"/>
+</svg>
