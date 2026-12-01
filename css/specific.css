@@ -1122,3 +1122,35 @@ svg.deco { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .pipes-live .pipe { stroke-dasharray: none; stroke-dashoffset: 0; animation: none !important; }
 }
+
+/* =========================================================
+   KLIK = HVID (btn_design_system_v.1.svg: default → hover → click)
+   .is-clicked sættes af js/main.js og holdes et øjeblik efter klikket.
+   Grøn tekst/kant bliver hvid, og glødet forsvinder.
+   ========================================================= */
+.is-clicked,
+.btn-state:active {
+  color: var(--white) !important;
+  border-color: var(--white) !important;
+  filter: none !important;
+}
+.is-clicked .icon,
+.is-clicked svg { color: var(--white); }
+
+/* Knapper fyldt med grøn: fyldet bliver hvidt, teksten forbliver mørk */
+.co-btn--big.is-clicked,
+.cart-pop__checkout.is-clicked,
+.newsletter__btn.is-clicked,
+.policy__chip[aria-selected="true"].is-clicked {
+  background: var(--white) !important;
+  color: var(--bg) !important;
+}
+.ev-day.is-clicked .ev-day__tickets,
+.mode-switch.is-clicked .mode-switch__knob,
+.sv-cart.is-clicked .sv-cart__inner,
+.co-method.is-clicked .co-method__label,
+.co-check.is-clicked .co-check__box { background-color: var(--white); border-color: var(--white); }
+.co-method.is-clicked .co-method__label { color: var(--bg); }
+.sv-select.is-clicked select,
+select.is-clicked { border-color: var(--white) !important; color: var(--white) !important; filter: none !important; }
+.sv-select.is-chosen select.is-clicked { background: var(--white) !important; color: var(--bg) !important; }

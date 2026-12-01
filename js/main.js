@@ -202,6 +202,42 @@ document.addEventListener('submit', (e) => {
   msg.textContent = `Thanks! News about our events will be sent to ${email}.`;
 });
 
+/* ---------- KLIK-TILSTAND (design system: default → hover → click) ----------
+   Klik gør knappen hvid. :active varer kun, mens musen er nede, så vi holder
+   "is-clicked" et øjeblik længere, så man faktisk ser det hvide klik. */
+(() => {
+  const CLICKABLE = 'a[href], button:not(:disabled), [role="tab"], summary, .co-method, .co-check, select';
+  const HOLD_MS = 220;
+
+  function press(el) {
+    if (!el) return;
+    clearTimeout(el._clickTimer);
+    el.classList.add('is-clicked');
+  }
+  function release(el) {
+    if (!el?.classList.contains('is-clicked')) return;
+    clearTimeout(el._clickTimer);
+    el._clickTimer = setTimeout(() => el.classList.remove('is-clicked'), HOLD_MS);
+  }
+
+  let pressed = null;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    pressed = e.target.closest(CLICKABLE);
+    press(pressed);
+  }, true);
+  ['pointerup', 'pointercancel', 'dragstart'].forEach((type) => {
+    document.addEventListener(type, () => { release(pressed); pressed = null; }, true);
+  });
+
+  // Tastatur: Enter/mellemrum giver samme hvide klik
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = document.activeElement?.closest?.(CLICKABLE);
+    if (el && !el.matches('select')) { press(el); release(el); }
+  }, true);
+})();
+
 function initPage() {
   initVisuals();
   initPlayerUI();
