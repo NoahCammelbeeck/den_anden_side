@@ -97,13 +97,8 @@
 
   const darkEls = [...darkItems.querySelectorAll('.dark-item')];
 
-  // Rabatter man allerede har fundet, står som fundet, når man kommer tilbage
-  const saved = new Set((window.DAS_CART?.discounts() || []).map((d) => d.id));
-  darkEls.filter((el) => el.classList.contains('dark-discount') && saved.has(el.dataset.id)).forEach((el) => {
-    el.classList.add('is-found');
-    el.removeAttribute('aria-hidden');
-    found.add(el.dataset.id);
-  });
+  // Rabatterne er skjult i mørket hver gang – også selvom man har fundet dem før.
+  // (En fundet rabat ligger stadig i kurven og trækkes fra ved checkout.)
 
   function markFound(el) {
     if (el.classList.contains('is-found')) return;

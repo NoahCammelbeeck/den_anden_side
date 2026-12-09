@@ -396,6 +396,7 @@ const RADIO = {
   isDragging: false,  // så progress ikke hopper mens man trækker
   ready: false,       // SoundCloud-afspilleren er klar
   wantsPlay: false,   // play() blev kaldt, før afspilleren var klar
+  userPaused: false,  // brugeren har selv trykket pause
   volume: 100,        // 0–100
   started: false,     // er mixet startet endnu (så vi kun springer til startAt én gang)
 };
@@ -506,6 +507,30 @@ function initWidget() {
   });
 }
 
+/* ---------- Radioen starter med det samme ----------
+   Browsere tillader først lyd efter et klik eller tastetryk. Introen klarer det selv
+   ("Go to website"). Kommer man ind uden intro (set før, eller en anden side), forsøger
+   vi at starte med det samme, og ellers ved det første klik/tastetryk på siden –
+   fx når man taster koden ind. Har man selv sat radioen på pause, lader vi den være. */
+(() => {
+  const introRuns = () => document.documentElement.classList.contains('intro-active');
+  if (!introRuns()) RADIO.wantsPlay = true;
+
+  const kick = (e) => {
+    if (introRuns() || RADIO.isPlaying || RADIO.userPaused) return;
+    if (e.target.closest?.('.player, [data-sc-widget]')) return;   // afspillerens egne knapper styrer selv
+    window.DAS_RADIO.play();
+  };
+  const opts = { capture: true };
+  ['pointerdown', 'keydown'].forEach((type) => document.addEventListener(type, kick, opts));
+  // Når den kører, behøver vi ikke lytte mere
+  const stopWhenPlaying = setInterval(() => {
+    if (!RADIO.isPlaying) return;
+    ['pointerdown', 'keydown'].forEach((type) => document.removeEventListener(type, kick, opts));
+    clearInterval(stopWhenPlaying);
+  }, 1000);
+})();
+
 /* Gem/læs radioens tilstand ved fuld genindlæsning (sessionStorage = kun denne fane) */
 const RESUME_KEY = 'das-radio';
 
@@ -541,6 +566,7 @@ function initPlayerUI() {
 
   // Play / pause
   playBtn.addEventListener('click', () => {
+    RADIO.userPaused = RADIO.isPlaying;      // har man selv sat på pause, starter vi den ikke igen
     RADIO.isPlaying ? widget.pause() : widget.play();
   });
 
